@@ -1,0 +1,111 @@
+case_id,gold_rule_id,variant,scenario,technique_id,tactic,gold_mitigation_ids,severity
+CASE-001,LAB-001,Baseline,SSH Password Spray,T1110,Credential Access,M1027;M1032;M1036,Medium
+CASE-002,LAB-002,Burst,SSH Password Spray,T1110,Credential Access,M1027;M1032;M1036,High
+CASE-003,LAB-003,Off-hours,SSH Password Spray,T1110,Credential Access,M1027;M1032;M1036,High
+CASE-004,LAB-004,Cross-source,SSH Password Spray,T1110,Credential Access,M1027;M1032;M1036,High
+CASE-005,LAB-005,Baseline,Successful SSH Login After Failure Burst,T1078,Initial Access;Persistence,M1018;M1026;M1032;M1036,Medium
+CASE-006,LAB-006,Burst,Successful SSH Login After Failure Burst,T1078,Initial Access;Persistence,M1018;M1026;M1032;M1036,High
+CASE-007,LAB-007,Off-hours,Successful SSH Login After Failure Burst,T1078,Initial Access;Persistence,M1018;M1026;M1032;M1036,High
+CASE-008,LAB-008,Cross-source,Successful SSH Login After Failure Burst,T1078,Initial Access;Persistence,M1018;M1026;M1032;M1036,High
+CASE-009,LAB-009,Baseline,Direct Root SSH Login,T1021,Lateral Movement,M1035;M1037;M1030;M1026,Medium
+CASE-010,LAB-010,Burst,Direct Root SSH Login,T1021,Lateral Movement,M1035;M1037;M1030;M1026,High
+CASE-011,LAB-011,Off-hours,Direct Root SSH Login,T1021,Lateral Movement,M1035;M1037;M1030;M1026,High
+CASE-012,LAB-012,Cross-source,Direct Root SSH Login,T1021,Lateral Movement,M1035;M1037;M1030;M1026,High
+CASE-013,LAB-013,Baseline,Unexpected sudo Privilege Use,T1548,Privilege Escalation,M1026;M1018;M1028,Medium
+CASE-014,LAB-014,Burst,Unexpected sudo Privilege Use,T1548,Privilege Escalation,M1026;M1018;M1028,High
+CASE-015,LAB-015,Off-hours,Unexpected sudo Privilege Use,T1548,Privilege Escalation,M1026;M1018;M1028,High
+CASE-016,LAB-016,Cross-source,Unexpected sudo Privilege Use,T1548,Privilege Escalation,M1026;M1018;M1028,High
+CASE-017,LAB-017,Baseline,New Linux Account Created,T1136,Persistence,M1018;M1036;M1026,Medium
+CASE-018,LAB-018,Burst,New Linux Account Created,T1136,Persistence,M1018;M1036;M1026,High
+CASE-019,LAB-019,Off-hours,New Linux Account Created,T1136,Persistence,M1018;M1036;M1026,High
+CASE-020,LAB-020,Cross-source,New Linux Account Created,T1136,Persistence,M1018;M1036;M1026,High
+CASE-021,LAB-021,Baseline,SSH Authorized Keys Modified,T1098,Persistence,M1018;M1026;M1022,Medium
+CASE-022,LAB-022,Burst,SSH Authorized Keys Modified,T1098,Persistence,M1018;M1026;M1022,High
+CASE-023,LAB-023,Off-hours,SSH Authorized Keys Modified,T1098,Persistence,M1018;M1026;M1022,High
+CASE-024,LAB-024,Cross-source,SSH Authorized Keys Modified,T1098,Persistence,M1018;M1026;M1022,High
+CASE-025,LAB-025,Baseline,Cron Job Persistence,T1053,Persistence,M1026;M1038;M1047,Medium
+CASE-026,LAB-026,Burst,Cron Job Persistence,T1053,Persistence,M1026;M1038;M1047,High
+CASE-027,LAB-027,Off-hours,Cron Job Persistence,T1053,Persistence,M1026;M1038;M1047,High
+CASE-028,LAB-028,Cross-source,Cron Job Persistence,T1053,Persistence,M1026;M1038;M1047,High
+CASE-029,LAB-029,Baseline,Systemd Service Persistence,T1543,Persistence;Privilege Escalation,M1026;M1028;M1047,Medium
+CASE-030,LAB-030,Burst,Systemd Service Persistence,T1543,Persistence;Privilege Escalation,M1026;M1028;M1047,High
+CASE-031,LAB-031,Off-hours,Systemd Service Persistence,T1543,Persistence;Privilege Escalation,M1026;M1028;M1047,High
+CASE-032,LAB-032,Cross-source,Systemd Service Persistence,T1543,Persistence;Privilege Escalation,M1026;M1028;M1047,High
+CASE-033,LAB-033,Baseline,Linux Audit Logging Disabled,T1685,Defense Impairment,M1047;M1029;M1028;M1040,Critical
+CASE-034,LAB-034,Burst,Linux Audit Logging Disabled,T1685,Defense Impairment,M1047;M1029;M1028;M1040,Critical
+CASE-035,LAB-035,Off-hours,Linux Audit Logging Disabled,T1685,Defense Impairment,M1047;M1029;M1028;M1040,Critical
+CASE-036,LAB-036,Cross-source,Linux Audit Logging Disabled,T1685,Defense Impairment,M1047;M1029;M1028;M1040,Critical
+CASE-037,LAB-037,Baseline,Linux Reverse Shell Indicator,T1059,Execution,M1038;M1040;M1028,Critical
+CASE-038,LAB-038,Burst,Linux Reverse Shell Indicator,T1059,Execution,M1038;M1040;M1028,Critical
+CASE-039,LAB-039,Off-hours,Linux Reverse Shell Indicator,T1059,Execution,M1038;M1040;M1028,Critical
+CASE-040,LAB-040,Cross-source,Linux Reverse Shell Indicator,T1059,Execution,M1038;M1040;M1028,Critical
+CASE-041,LAB-041,Baseline,Encoded PowerShell Execution,T1059,Execution,M1038;M1040;M1049;M1028,Medium
+CASE-042,LAB-042,Burst,Encoded PowerShell Execution,T1059,Execution,M1038;M1040;M1049;M1028,High
+CASE-043,LAB-043,Off-hours,Encoded PowerShell Execution,T1059,Execution,M1038;M1040;M1049;M1028,High
+CASE-044,LAB-044,Cross-source,Encoded PowerShell Execution,T1059,Execution,M1038;M1040;M1049;M1028,High
+CASE-045,LAB-045,Baseline,PowerShell Remote Download,T1105,Command and Control;Lateral Movement,M1037;M1038;M1021,Medium
+CASE-046,LAB-046,Burst,PowerShell Remote Download,T1105,Command and Control;Lateral Movement,M1037;M1038;M1021,High
+CASE-047,LAB-047,Off-hours,PowerShell Remote Download,T1105,Command and Control;Lateral Movement,M1037;M1038;M1021,High
+CASE-048,LAB-048,Cross-source,PowerShell Remote Download,T1105,Command and Control;Lateral Movement,M1037;M1038;M1021,High
+CASE-049,LAB-049,Baseline,Windows Service Installed,T1543,Persistence;Privilege Escalation,M1026;M1028;M1047,Medium
+CASE-050,LAB-050,Burst,Windows Service Installed,T1543,Persistence;Privilege Escalation,M1026;M1028;M1047,High
+CASE-051,LAB-051,Off-hours,Windows Service Installed,T1543,Persistence;Privilege Escalation,M1026;M1028;M1047,High
+CASE-052,LAB-052,Cross-source,Windows Service Installed,T1543,Persistence;Privilege Escalation,M1026;M1028;M1047,High
+CASE-053,LAB-053,Baseline,Windows Scheduled Task Created,T1053,Persistence,M1026;M1038;M1047,Medium
+CASE-054,LAB-054,Burst,Windows Scheduled Task Created,T1053,Persistence,M1026;M1038;M1047,High
+CASE-055,LAB-055,Off-hours,Windows Scheduled Task Created,T1053,Persistence,M1026;M1038;M1047,High
+CASE-056,LAB-056,Cross-source,Windows Scheduled Task Created,T1053,Persistence,M1026;M1038;M1047,High
+CASE-057,LAB-057,Baseline,LSASS Memory Access,T1003,Credential Access,M1025;M1040;M1049,Critical
+CASE-058,LAB-058,Burst,LSASS Memory Access,T1003,Credential Access,M1025;M1040;M1049,Critical
+CASE-059,LAB-059,Off-hours,LSASS Memory Access,T1003,Credential Access,M1025;M1040;M1049,Critical
+CASE-060,LAB-060,Cross-source,LSASS Memory Access,T1003,Credential Access,M1025;M1040;M1049,Critical
+CASE-061,LAB-061,Baseline,Windows Security Log Cleared,T1070,Defense Evasion,M1047;M1029,Medium
+CASE-062,LAB-062,Burst,Windows Security Log Cleared,T1070,Defense Evasion,M1047;M1029,High
+CASE-063,LAB-063,Off-hours,Windows Security Log Cleared,T1070,Defense Evasion,M1047;M1029,High
+CASE-064,LAB-064,Cross-source,Windows Security Log Cleared,T1070,Defense Evasion,M1047;M1029,High
+CASE-065,LAB-065,Baseline,RDP Brute Force,T1110,Credential Access,M1027;M1032;M1036,Medium
+CASE-066,LAB-066,Burst,RDP Brute Force,T1110,Credential Access,M1027;M1032;M1036,High
+CASE-067,LAB-067,Off-hours,RDP Brute Force,T1110,Credential Access,M1027;M1032;M1036,High
+CASE-068,LAB-068,Cross-source,RDP Brute Force,T1110,Credential Access,M1027;M1032;M1036,High
+CASE-069,LAB-069,Baseline,WMI Remote Process Creation,T1047,Execution;Lateral Movement,M1026;M1035;M1037;M1047,Medium
+CASE-070,LAB-070,Burst,WMI Remote Process Creation,T1047,Execution;Lateral Movement,M1026;M1035;M1037;M1047,High
+CASE-071,LAB-071,Off-hours,WMI Remote Process Creation,T1047,Execution;Lateral Movement,M1026;M1035;M1037;M1047,High
+CASE-072,LAB-072,Cross-source,WMI Remote Process Creation,T1047,Execution;Lateral Movement,M1026;M1035;M1037;M1047,High
+CASE-073,LAB-073,Baseline,Office Spawns Script Interpreter,T1204,Execution,M1052;M1017;M1038;M1049,Critical
+CASE-074,LAB-074,Burst,Office Spawns Script Interpreter,T1204,Execution,M1052;M1017;M1038;M1049,Critical
+CASE-075,LAB-075,Off-hours,Office Spawns Script Interpreter,T1204,Execution,M1052;M1017;M1038;M1049,Critical
+CASE-076,LAB-076,Cross-source,Office Spawns Script Interpreter,T1204,Execution,M1052;M1017;M1038;M1049,Critical
+CASE-077,LAB-077,Baseline,Web Shell File Created,T1505,Persistence,M1054;M1022;M1038;M1047,Critical
+CASE-078,LAB-078,Burst,Web Shell File Created,T1505,Persistence,M1054;M1022;M1038;M1047,Critical
+CASE-079,LAB-079,Off-hours,Web Shell File Created,T1505,Persistence,M1054;M1022;M1038;M1047,Critical
+CASE-080,LAB-080,Cross-source,Web Shell File Created,T1505,Persistence,M1054;M1022;M1038;M1047,Critical
+CASE-081,LAB-081,Baseline,Web Command Injection,T1190,Initial Access,M1051;M1016;M1050;M1054,Critical
+CASE-082,LAB-082,Burst,Web Command Injection,T1190,Initial Access,M1051;M1016;M1050;M1054,Critical
+CASE-083,LAB-083,Off-hours,Web Command Injection,T1190,Initial Access,M1051;M1016;M1050;M1054,Critical
+CASE-084,LAB-084,Cross-source,Web Command Injection,T1190,Initial Access,M1051;M1016;M1050;M1054,Critical
+CASE-085,LAB-085,Baseline,SQL Injection Pattern,T1190,Initial Access,M1051;M1016;M1050;M1054,Medium
+CASE-086,LAB-086,Burst,SQL Injection Pattern,T1190,Initial Access,M1051;M1016;M1050;M1054,High
+CASE-087,LAB-087,Off-hours,SQL Injection Pattern,T1190,Initial Access,M1051;M1016;M1050;M1054,High
+CASE-088,LAB-088,Cross-source,SQL Injection Pattern,T1190,Initial Access,M1051;M1016;M1050;M1054,High
+CASE-089,LAB-089,Baseline,DNS Tunneling Indicators,T1071,Command and Control,M1037;M1021;M1057,Medium
+CASE-090,LAB-090,Burst,DNS Tunneling Indicators,T1071,Command and Control,M1037;M1021;M1057,High
+CASE-091,LAB-091,Off-hours,DNS Tunneling Indicators,T1071,Command and Control,M1037;M1021;M1057,High
+CASE-092,LAB-092,Cross-source,DNS Tunneling Indicators,T1071,Command and Control,M1037;M1021;M1057,High
+CASE-093,LAB-093,Baseline,Rare External HTTP Beaconing,T1071,Command and Control,M1037;M1021;M1057,Medium
+CASE-094,LAB-094,Burst,Rare External HTTP Beaconing,T1071,Command and Control,M1037;M1021;M1057,High
+CASE-095,LAB-095,Off-hours,Rare External HTTP Beaconing,T1071,Command and Control,M1037;M1021;M1057,High
+CASE-096,LAB-096,Cross-source,Rare External HTTP Beaconing,T1071,Command and Control,M1037;M1021;M1057,High
+CASE-097,LAB-097,Baseline,Cloud Access Key Created,T1098,Persistence,M1018;M1026;M1032;M1036,Critical
+CASE-098,LAB-098,Burst,Cloud Access Key Created,T1098,Persistence,M1018;M1026;M1032;M1036,Critical
+CASE-099,LAB-099,Off-hours,Cloud Access Key Created,T1098,Persistence,M1018;M1026;M1032;M1036,Critical
+CASE-100,LAB-100,Cross-source,Cloud Access Key Created,T1098,Persistence,M1018;M1026;M1032;M1036,Critical
+CASE-101,LAB-101,Baseline,Cloud Storage Made Public,T1530,Collection,M1018;M1037;M1057;M1041,Critical
+CASE-102,LAB-102,Burst,Cloud Storage Made Public,T1530,Collection,M1018;M1037;M1057;M1041,Critical
+CASE-103,LAB-103,Off-hours,Cloud Storage Made Public,T1530,Collection,M1018;M1037;M1057;M1041,Critical
+CASE-104,LAB-104,Cross-source,Cloud Storage Made Public,T1530,Collection,M1018;M1037;M1057;M1041,Critical
+CASE-105,LAB-105,Baseline,Unsecured Credentials in Files,T1552,Credential Access,M1022;M1047;M1057,High
+CASE-106,LAB-106,Baseline,Endpoint Security Control Disabled,T1562,Defense Impairment,M1024;M1028;M1029;M1040;M1046;M1047;M1049;M1054,Critical
+CASE-107,LAB-107,Burst,Mass File Encryption Activity,T1486,Impact,M1040;M1049;M1053,Critical
+CASE-108,LAB-108,Burst,Internal Network Service Discovery,T1046,Discovery,M1030;M1031;M1035;M1055,Medium
+CASE-109,LAB-109,Baseline,Unauthorized Remote Access Software,T1219,Command and Control,M1033;M1035,High
+CASE-110,LAB-110,Baseline,System Firewall Rule Disabled or Flushed,T1686,Defense Impairment,M1028;M1037;M1047,High

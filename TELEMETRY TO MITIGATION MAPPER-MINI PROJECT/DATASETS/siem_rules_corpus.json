@@ -1,0 +1,3226 @@
+{
+  "dataset_name": "Dual-RAG SIEM Detection Knowledge Base",
+  "dataset_version": "1.0",
+  "created_date": "2026-10-30",
+  "record_count": 104,
+  "purpose": "Local RAG 1 retrieval benchmark: match raw log events to candidate SIEM detection patterns and a likely ATT&CK technique.",
+  "important_scope_note": "All 100 records are synthetic, project-authored benchmark detections. They are not official Splunk, Wazuh, Sigma, or vendor rules, and do not establish that a CVE/vulnerability is present. The target_vulnerability field is a broad weakness/behavior category, not a verified CVE.",
+  "schema": {
+    "rule_id": "Unique project rule identifier",
+    "rule_name": "Human-readable detection title",
+    "target_vulnerability": "Broad weakness or behavior class",
+    "detection_patterns": "Strings/indicators to retrieve against; not a production query",
+    "severity": "Project triage severity",
+    "technique_id": "Candidate MITRE ATT&CK Enterprise technique/sub-technique",
+    "tactic": "ATT&CK tactic label(s)",
+    "match_context": "Telemetry and context needed to validate the match",
+    "false_positive_notes": "Analyst validation reminder",
+    "response_hint": "High-level investigation guidance"
+  },
+  "records": [
+    {
+      "rule_id": "LAB-001",
+      "rule_name": "SSH Password Spray — Baseline",
+      "description": "Detect ssh password spray using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Password spraying",
+      "detection_patterns": [
+        "Failed password",
+        "authentication failure",
+        "invalid user"
+      ],
+      "match_context": {
+        "process_or_service": "sshd",
+        "telemetry_source": "Linux auth.log",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1110.003",
+      "tactic": "Credential Access",
+      "data_sources": [
+        "Linux auth.log"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-002",
+      "rule_name": "SSH Password Spray — Burst",
+      "description": "Detect ssh password spray using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Password spraying",
+      "detection_patterns": [
+        "Failed password",
+        "authentication failure",
+        "invalid user"
+      ],
+      "match_context": {
+        "process_or_service": "sshd",
+        "telemetry_source": "Linux auth.log",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1110.003",
+      "tactic": "Credential Access",
+      "data_sources": [
+        "Linux auth.log"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-003",
+      "rule_name": "SSH Password Spray — Off-hours",
+      "description": "Detect ssh password spray using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Password spraying",
+      "detection_patterns": [
+        "Failed password",
+        "authentication failure",
+        "invalid user"
+      ],
+      "match_context": {
+        "process_or_service": "sshd",
+        "telemetry_source": "Linux auth.log",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1110.003",
+      "tactic": "Credential Access",
+      "data_sources": [
+        "Linux auth.log"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-004",
+      "rule_name": "SSH Password Spray — Cross-source",
+      "description": "Detect ssh password spray using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Password spraying",
+      "detection_patterns": [
+        "Failed password",
+        "authentication failure",
+        "invalid user"
+      ],
+      "match_context": {
+        "process_or_service": "sshd",
+        "telemetry_source": "Linux auth.log",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1110.003",
+      "tactic": "Credential Access",
+      "data_sources": [
+        "Linux auth.log"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-005",
+      "rule_name": "Successful SSH Login After Failure Burst — Baseline",
+      "description": "Detect successful ssh login after failure burst using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Valid account compromise",
+      "detection_patterns": [
+        "Accepted password",
+        "Accepted publickey",
+        "Failed password"
+      ],
+      "match_context": {
+        "process_or_service": "sshd",
+        "telemetry_source": "Linux auth.log",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1078",
+      "tactic": "Initial Access; Persistence",
+      "data_sources": [
+        "Linux auth.log"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-006",
+      "rule_name": "Successful SSH Login After Failure Burst — Burst",
+      "description": "Detect successful ssh login after failure burst using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Valid account compromise",
+      "detection_patterns": [
+        "Accepted password",
+        "Accepted publickey",
+        "Failed password"
+      ],
+      "match_context": {
+        "process_or_service": "sshd",
+        "telemetry_source": "Linux auth.log",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1078",
+      "tactic": "Initial Access; Persistence",
+      "data_sources": [
+        "Linux auth.log"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-007",
+      "rule_name": "Successful SSH Login After Failure Burst — Off-hours",
+      "description": "Detect successful ssh login after failure burst using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Valid account compromise",
+      "detection_patterns": [
+        "Accepted password",
+        "Accepted publickey",
+        "Failed password"
+      ],
+      "match_context": {
+        "process_or_service": "sshd",
+        "telemetry_source": "Linux auth.log",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1078",
+      "tactic": "Initial Access; Persistence",
+      "data_sources": [
+        "Linux auth.log"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-008",
+      "rule_name": "Successful SSH Login After Failure Burst — Cross-source",
+      "description": "Detect successful ssh login after failure burst using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Valid account compromise",
+      "detection_patterns": [
+        "Accepted password",
+        "Accepted publickey",
+        "Failed password"
+      ],
+      "match_context": {
+        "process_or_service": "sshd",
+        "telemetry_source": "Linux auth.log",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1078",
+      "tactic": "Initial Access; Persistence",
+      "data_sources": [
+        "Linux auth.log"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-009",
+      "rule_name": "Direct Root SSH Login — Baseline",
+      "description": "Detect direct root ssh login using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Insecure remote administration",
+      "detection_patterns": [
+        "Accepted password for root",
+        "Accepted publickey for root"
+      ],
+      "match_context": {
+        "process_or_service": "sshd",
+        "telemetry_source": "Linux auth.log",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1021.004",
+      "tactic": "Lateral Movement",
+      "data_sources": [
+        "Linux auth.log"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-010",
+      "rule_name": "Direct Root SSH Login — Burst",
+      "description": "Detect direct root ssh login using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Insecure remote administration",
+      "detection_patterns": [
+        "Accepted password for root",
+        "Accepted publickey for root"
+      ],
+      "match_context": {
+        "process_or_service": "sshd",
+        "telemetry_source": "Linux auth.log",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1021.004",
+      "tactic": "Lateral Movement",
+      "data_sources": [
+        "Linux auth.log"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-011",
+      "rule_name": "Direct Root SSH Login — Off-hours",
+      "description": "Detect direct root ssh login using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Insecure remote administration",
+      "detection_patterns": [
+        "Accepted password for root",
+        "Accepted publickey for root"
+      ],
+      "match_context": {
+        "process_or_service": "sshd",
+        "telemetry_source": "Linux auth.log",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1021.004",
+      "tactic": "Lateral Movement",
+      "data_sources": [
+        "Linux auth.log"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-012",
+      "rule_name": "Direct Root SSH Login — Cross-source",
+      "description": "Detect direct root ssh login using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Insecure remote administration",
+      "detection_patterns": [
+        "Accepted password for root",
+        "Accepted publickey for root"
+      ],
+      "match_context": {
+        "process_or_service": "sshd",
+        "telemetry_source": "Linux auth.log",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1021.004",
+      "tactic": "Lateral Movement",
+      "data_sources": [
+        "Linux auth.log"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-013",
+      "rule_name": "Unexpected sudo Privilege Use — Baseline",
+      "description": "Detect unexpected sudo privilege use using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Excessive privilege / sudo misuse",
+      "detection_patterns": [
+        "sudo:",
+        "COMMAND=",
+        "USER=root"
+      ],
+      "match_context": {
+        "process_or_service": "sudo",
+        "telemetry_source": "Linux audit",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1548.003",
+      "tactic": "Privilege Escalation",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-014",
+      "rule_name": "Unexpected sudo Privilege Use — Burst",
+      "description": "Detect unexpected sudo privilege use using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Excessive privilege / sudo misuse",
+      "detection_patterns": [
+        "sudo:",
+        "COMMAND=",
+        "USER=root"
+      ],
+      "match_context": {
+        "process_or_service": "sudo",
+        "telemetry_source": "Linux audit",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1548.003",
+      "tactic": "Privilege Escalation",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-015",
+      "rule_name": "Unexpected sudo Privilege Use — Off-hours",
+      "description": "Detect unexpected sudo privilege use using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Excessive privilege / sudo misuse",
+      "detection_patterns": [
+        "sudo:",
+        "COMMAND=",
+        "USER=root"
+      ],
+      "match_context": {
+        "process_or_service": "sudo",
+        "telemetry_source": "Linux audit",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1548.003",
+      "tactic": "Privilege Escalation",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-016",
+      "rule_name": "Unexpected sudo Privilege Use — Cross-source",
+      "description": "Detect unexpected sudo privilege use using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Excessive privilege / sudo misuse",
+      "detection_patterns": [
+        "sudo:",
+        "COMMAND=",
+        "USER=root"
+      ],
+      "match_context": {
+        "process_or_service": "sudo",
+        "telemetry_source": "Linux audit",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1548.003",
+      "tactic": "Privilege Escalation",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-017",
+      "rule_name": "New Linux Account Created — Baseline",
+      "description": "Detect new linux account created using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Unauthorized account creation",
+      "detection_patterns": [
+        "useradd",
+        "adduser",
+        "new user"
+      ],
+      "match_context": {
+        "process_or_service": "useradd",
+        "telemetry_source": "Linux audit",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1136.001",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-018",
+      "rule_name": "New Linux Account Created — Burst",
+      "description": "Detect new linux account created using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Unauthorized account creation",
+      "detection_patterns": [
+        "useradd",
+        "adduser",
+        "new user"
+      ],
+      "match_context": {
+        "process_or_service": "useradd",
+        "telemetry_source": "Linux audit",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1136.001",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-019",
+      "rule_name": "New Linux Account Created — Off-hours",
+      "description": "Detect new linux account created using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Unauthorized account creation",
+      "detection_patterns": [
+        "useradd",
+        "adduser",
+        "new user"
+      ],
+      "match_context": {
+        "process_or_service": "useradd",
+        "telemetry_source": "Linux audit",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1136.001",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-020",
+      "rule_name": "New Linux Account Created — Cross-source",
+      "description": "Detect new linux account created using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Unauthorized account creation",
+      "detection_patterns": [
+        "useradd",
+        "adduser",
+        "new user"
+      ],
+      "match_context": {
+        "process_or_service": "useradd",
+        "telemetry_source": "Linux audit",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1136.001",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-021",
+      "rule_name": "SSH Authorized Keys Modified — Baseline",
+      "description": "Detect ssh authorized keys modified using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Unauthorized SSH key persistence",
+      "detection_patterns": [
+        "authorized_keys",
+        "publickey",
+        "ssh key"
+      ],
+      "match_context": {
+        "process_or_service": "sshd/audit",
+        "telemetry_source": "Linux audit",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1098.004",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-022",
+      "rule_name": "SSH Authorized Keys Modified — Burst",
+      "description": "Detect ssh authorized keys modified using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Unauthorized SSH key persistence",
+      "detection_patterns": [
+        "authorized_keys",
+        "publickey",
+        "ssh key"
+      ],
+      "match_context": {
+        "process_or_service": "sshd/audit",
+        "telemetry_source": "Linux audit",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1098.004",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-023",
+      "rule_name": "SSH Authorized Keys Modified — Off-hours",
+      "description": "Detect ssh authorized keys modified using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Unauthorized SSH key persistence",
+      "detection_patterns": [
+        "authorized_keys",
+        "publickey",
+        "ssh key"
+      ],
+      "match_context": {
+        "process_or_service": "sshd/audit",
+        "telemetry_source": "Linux audit",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1098.004",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-024",
+      "rule_name": "SSH Authorized Keys Modified — Cross-source",
+      "description": "Detect ssh authorized keys modified using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Unauthorized SSH key persistence",
+      "detection_patterns": [
+        "authorized_keys",
+        "publickey",
+        "ssh key"
+      ],
+      "match_context": {
+        "process_or_service": "sshd/audit",
+        "telemetry_source": "Linux audit",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1098.004",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-025",
+      "rule_name": "Cron Job Persistence — Baseline",
+      "description": "Detect cron job persistence using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Unauthorized scheduled execution",
+      "detection_patterns": [
+        "CRON",
+        "crontab",
+        "curl",
+        "wget"
+      ],
+      "match_context": {
+        "process_or_service": "cron",
+        "telemetry_source": "Linux syslog/audit",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1053.003",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Linux syslog/audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-026",
+      "rule_name": "Cron Job Persistence — Burst",
+      "description": "Detect cron job persistence using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Unauthorized scheduled execution",
+      "detection_patterns": [
+        "CRON",
+        "crontab",
+        "curl",
+        "wget"
+      ],
+      "match_context": {
+        "process_or_service": "cron",
+        "telemetry_source": "Linux syslog/audit",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1053.003",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Linux syslog/audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-027",
+      "rule_name": "Cron Job Persistence — Off-hours",
+      "description": "Detect cron job persistence using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Unauthorized scheduled execution",
+      "detection_patterns": [
+        "CRON",
+        "crontab",
+        "curl",
+        "wget"
+      ],
+      "match_context": {
+        "process_or_service": "cron",
+        "telemetry_source": "Linux syslog/audit",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1053.003",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Linux syslog/audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-028",
+      "rule_name": "Cron Job Persistence — Cross-source",
+      "description": "Detect cron job persistence using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Unauthorized scheduled execution",
+      "detection_patterns": [
+        "CRON",
+        "crontab",
+        "curl",
+        "wget"
+      ],
+      "match_context": {
+        "process_or_service": "cron",
+        "telemetry_source": "Linux syslog/audit",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1053.003",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Linux syslog/audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-029",
+      "rule_name": "Systemd Service Persistence — Baseline",
+      "description": "Detect systemd service persistence using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Unauthorized service installation",
+      "detection_patterns": [
+        "systemctl enable",
+        "Created symlink",
+        "ExecStart"
+      ],
+      "match_context": {
+        "process_or_service": "systemd",
+        "telemetry_source": "Linux audit",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1543.002",
+      "tactic": "Persistence; Privilege Escalation",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-030",
+      "rule_name": "Systemd Service Persistence — Burst",
+      "description": "Detect systemd service persistence using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Unauthorized service installation",
+      "detection_patterns": [
+        "systemctl enable",
+        "Created symlink",
+        "ExecStart"
+      ],
+      "match_context": {
+        "process_or_service": "systemd",
+        "telemetry_source": "Linux audit",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1543.002",
+      "tactic": "Persistence; Privilege Escalation",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-031",
+      "rule_name": "Systemd Service Persistence — Off-hours",
+      "description": "Detect systemd service persistence using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Unauthorized service installation",
+      "detection_patterns": [
+        "systemctl enable",
+        "Created symlink",
+        "ExecStart"
+      ],
+      "match_context": {
+        "process_or_service": "systemd",
+        "telemetry_source": "Linux audit",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1543.002",
+      "tactic": "Persistence; Privilege Escalation",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-032",
+      "rule_name": "Systemd Service Persistence — Cross-source",
+      "description": "Detect systemd service persistence using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Unauthorized service installation",
+      "detection_patterns": [
+        "systemctl enable",
+        "Created symlink",
+        "ExecStart"
+      ],
+      "match_context": {
+        "process_or_service": "systemd",
+        "telemetry_source": "Linux audit",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1543.002",
+      "tactic": "Persistence; Privilege Escalation",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-033",
+      "rule_name": "Linux Audit Logging Disabled — Baseline",
+      "description": "Detect linux audit logging disabled using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Logging disabled or tampered",
+      "detection_patterns": [
+        "auditd stopped",
+        "systemctl stop auditd",
+        "auditctl -D"
+      ],
+      "match_context": {
+        "process_or_service": "auditd",
+        "telemetry_source": "Linux audit",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Critical",
+      "technique_id": "T1685.004",
+      "tactic": "Defense Impairment",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-034",
+      "rule_name": "Linux Audit Logging Disabled — Burst",
+      "description": "Detect linux audit logging disabled using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Logging disabled or tampered",
+      "detection_patterns": [
+        "auditd stopped",
+        "systemctl stop auditd",
+        "auditctl -D"
+      ],
+      "match_context": {
+        "process_or_service": "auditd",
+        "telemetry_source": "Linux audit",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "Critical",
+      "technique_id": "T1685.004",
+      "tactic": "Defense Impairment",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-035",
+      "rule_name": "Linux Audit Logging Disabled — Off-hours",
+      "description": "Detect linux audit logging disabled using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Logging disabled or tampered",
+      "detection_patterns": [
+        "auditd stopped",
+        "systemctl stop auditd",
+        "auditctl -D"
+      ],
+      "match_context": {
+        "process_or_service": "auditd",
+        "telemetry_source": "Linux audit",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "Critical",
+      "technique_id": "T1685.004",
+      "tactic": "Defense Impairment",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-036",
+      "rule_name": "Linux Audit Logging Disabled — Cross-source",
+      "description": "Detect linux audit logging disabled using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Logging disabled or tampered",
+      "detection_patterns": [
+        "auditd stopped",
+        "systemctl stop auditd",
+        "auditctl -D"
+      ],
+      "match_context": {
+        "process_or_service": "auditd",
+        "telemetry_source": "Linux audit",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "Critical",
+      "technique_id": "T1685.004",
+      "tactic": "Defense Impairment",
+      "data_sources": [
+        "Linux audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-037",
+      "rule_name": "Linux Reverse Shell Indicator — Baseline",
+      "description": "Detect linux reverse shell indicator using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Shell interpreter abuse",
+      "detection_patterns": [
+        "bash -i",
+        "/dev/tcp/",
+        "nc -e",
+        "socat"
+      ],
+      "match_context": {
+        "process_or_service": "bash",
+        "telemetry_source": "Linux process/network",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Critical",
+      "technique_id": "T1059.004",
+      "tactic": "Execution",
+      "data_sources": [
+        "Linux process/network"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-038",
+      "rule_name": "Linux Reverse Shell Indicator — Burst",
+      "description": "Detect linux reverse shell indicator using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Shell interpreter abuse",
+      "detection_patterns": [
+        "bash -i",
+        "/dev/tcp/",
+        "nc -e",
+        "socat"
+      ],
+      "match_context": {
+        "process_or_service": "bash",
+        "telemetry_source": "Linux process/network",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "Critical",
+      "technique_id": "T1059.004",
+      "tactic": "Execution",
+      "data_sources": [
+        "Linux process/network"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-039",
+      "rule_name": "Linux Reverse Shell Indicator — Off-hours",
+      "description": "Detect linux reverse shell indicator using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Shell interpreter abuse",
+      "detection_patterns": [
+        "bash -i",
+        "/dev/tcp/",
+        "nc -e",
+        "socat"
+      ],
+      "match_context": {
+        "process_or_service": "bash",
+        "telemetry_source": "Linux process/network",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "Critical",
+      "technique_id": "T1059.004",
+      "tactic": "Execution",
+      "data_sources": [
+        "Linux process/network"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-040",
+      "rule_name": "Linux Reverse Shell Indicator — Cross-source",
+      "description": "Detect linux reverse shell indicator using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Shell interpreter abuse",
+      "detection_patterns": [
+        "bash -i",
+        "/dev/tcp/",
+        "nc -e",
+        "socat"
+      ],
+      "match_context": {
+        "process_or_service": "bash",
+        "telemetry_source": "Linux process/network",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "Critical",
+      "technique_id": "T1059.004",
+      "tactic": "Execution",
+      "data_sources": [
+        "Linux process/network"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-041",
+      "rule_name": "Encoded PowerShell Execution — Baseline",
+      "description": "Detect encoded powershell execution using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Script-based code execution",
+      "detection_patterns": [
+        "-enc",
+        "-encodedcommand",
+        "-windowstyle hidden"
+      ],
+      "match_context": {
+        "process_or_service": "powershell.exe",
+        "telemetry_source": "Windows Sysmon",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1059.001",
+      "tactic": "Execution",
+      "data_sources": [
+        "Windows Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-042",
+      "rule_name": "Encoded PowerShell Execution — Burst",
+      "description": "Detect encoded powershell execution using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Script-based code execution",
+      "detection_patterns": [
+        "-enc",
+        "-encodedcommand",
+        "-windowstyle hidden"
+      ],
+      "match_context": {
+        "process_or_service": "powershell.exe",
+        "telemetry_source": "Windows Sysmon",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1059.001",
+      "tactic": "Execution",
+      "data_sources": [
+        "Windows Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-043",
+      "rule_name": "Encoded PowerShell Execution — Off-hours",
+      "description": "Detect encoded powershell execution using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Script-based code execution",
+      "detection_patterns": [
+        "-enc",
+        "-encodedcommand",
+        "-windowstyle hidden"
+      ],
+      "match_context": {
+        "process_or_service": "powershell.exe",
+        "telemetry_source": "Windows Sysmon",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1059.001",
+      "tactic": "Execution",
+      "data_sources": [
+        "Windows Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-044",
+      "rule_name": "Encoded PowerShell Execution — Cross-source",
+      "description": "Detect encoded powershell execution using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Script-based code execution",
+      "detection_patterns": [
+        "-enc",
+        "-encodedcommand",
+        "-windowstyle hidden"
+      ],
+      "match_context": {
+        "process_or_service": "powershell.exe",
+        "telemetry_source": "Windows Sysmon",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1059.001",
+      "tactic": "Execution",
+      "data_sources": [
+        "Windows Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-045",
+      "rule_name": "PowerShell Remote Download — Baseline",
+      "description": "Detect powershell remote download using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Payload transfer",
+      "detection_patterns": [
+        "DownloadString",
+        "Invoke-WebRequest",
+        "IEX"
+      ],
+      "match_context": {
+        "process_or_service": "powershell.exe",
+        "telemetry_source": "Windows PowerShell",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1105",
+      "tactic": "Command and Control; Lateral Movement",
+      "data_sources": [
+        "Windows PowerShell"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-046",
+      "rule_name": "PowerShell Remote Download — Burst",
+      "description": "Detect powershell remote download using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Payload transfer",
+      "detection_patterns": [
+        "DownloadString",
+        "Invoke-WebRequest",
+        "IEX"
+      ],
+      "match_context": {
+        "process_or_service": "powershell.exe",
+        "telemetry_source": "Windows PowerShell",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1105",
+      "tactic": "Command and Control; Lateral Movement",
+      "data_sources": [
+        "Windows PowerShell"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-047",
+      "rule_name": "PowerShell Remote Download — Off-hours",
+      "description": "Detect powershell remote download using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Payload transfer",
+      "detection_patterns": [
+        "DownloadString",
+        "Invoke-WebRequest",
+        "IEX"
+      ],
+      "match_context": {
+        "process_or_service": "powershell.exe",
+        "telemetry_source": "Windows PowerShell",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1105",
+      "tactic": "Command and Control; Lateral Movement",
+      "data_sources": [
+        "Windows PowerShell"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-048",
+      "rule_name": "PowerShell Remote Download — Cross-source",
+      "description": "Detect powershell remote download using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Payload transfer",
+      "detection_patterns": [
+        "DownloadString",
+        "Invoke-WebRequest",
+        "IEX"
+      ],
+      "match_context": {
+        "process_or_service": "powershell.exe",
+        "telemetry_source": "Windows PowerShell",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1105",
+      "tactic": "Command and Control; Lateral Movement",
+      "data_sources": [
+        "Windows PowerShell"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-049",
+      "rule_name": "Windows Service Installed — Baseline",
+      "description": "Detect windows service installed using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Unauthorized service persistence",
+      "detection_patterns": [
+        "sc.exe create",
+        "7045",
+        "service installed"
+      ],
+      "match_context": {
+        "process_or_service": "services.exe",
+        "telemetry_source": "Windows System/Sysmon",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1543.003",
+      "tactic": "Persistence; Privilege Escalation",
+      "data_sources": [
+        "Windows System/Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-050",
+      "rule_name": "Windows Service Installed — Burst",
+      "description": "Detect windows service installed using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Unauthorized service persistence",
+      "detection_patterns": [
+        "sc.exe create",
+        "7045",
+        "service installed"
+      ],
+      "match_context": {
+        "process_or_service": "services.exe",
+        "telemetry_source": "Windows System/Sysmon",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1543.003",
+      "tactic": "Persistence; Privilege Escalation",
+      "data_sources": [
+        "Windows System/Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-051",
+      "rule_name": "Windows Service Installed — Off-hours",
+      "description": "Detect windows service installed using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Unauthorized service persistence",
+      "detection_patterns": [
+        "sc.exe create",
+        "7045",
+        "service installed"
+      ],
+      "match_context": {
+        "process_or_service": "services.exe",
+        "telemetry_source": "Windows System/Sysmon",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1543.003",
+      "tactic": "Persistence; Privilege Escalation",
+      "data_sources": [
+        "Windows System/Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-052",
+      "rule_name": "Windows Service Installed — Cross-source",
+      "description": "Detect windows service installed using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Unauthorized service persistence",
+      "detection_patterns": [
+        "sc.exe create",
+        "7045",
+        "service installed"
+      ],
+      "match_context": {
+        "process_or_service": "services.exe",
+        "telemetry_source": "Windows System/Sysmon",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1543.003",
+      "tactic": "Persistence; Privilege Escalation",
+      "data_sources": [
+        "Windows System/Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-053",
+      "rule_name": "Windows Scheduled Task Created — Baseline",
+      "description": "Detect windows scheduled task created using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Unauthorized scheduled execution",
+      "detection_patterns": [
+        "schtasks /create",
+        "Task Scheduler",
+        "/sc onlogon"
+      ],
+      "match_context": {
+        "process_or_service": "schtasks.exe",
+        "telemetry_source": "Windows Security/Sysmon",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1053.005",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Windows Security/Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-054",
+      "rule_name": "Windows Scheduled Task Created — Burst",
+      "description": "Detect windows scheduled task created using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Unauthorized scheduled execution",
+      "detection_patterns": [
+        "schtasks /create",
+        "Task Scheduler",
+        "/sc onlogon"
+      ],
+      "match_context": {
+        "process_or_service": "schtasks.exe",
+        "telemetry_source": "Windows Security/Sysmon",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1053.005",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Windows Security/Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-055",
+      "rule_name": "Windows Scheduled Task Created — Off-hours",
+      "description": "Detect windows scheduled task created using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Unauthorized scheduled execution",
+      "detection_patterns": [
+        "schtasks /create",
+        "Task Scheduler",
+        "/sc onlogon"
+      ],
+      "match_context": {
+        "process_or_service": "schtasks.exe",
+        "telemetry_source": "Windows Security/Sysmon",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1053.005",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Windows Security/Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-056",
+      "rule_name": "Windows Scheduled Task Created — Cross-source",
+      "description": "Detect windows scheduled task created using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Unauthorized scheduled execution",
+      "detection_patterns": [
+        "schtasks /create",
+        "Task Scheduler",
+        "/sc onlogon"
+      ],
+      "match_context": {
+        "process_or_service": "schtasks.exe",
+        "telemetry_source": "Windows Security/Sysmon",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1053.005",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Windows Security/Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-057",
+      "rule_name": "LSASS Memory Access — Baseline",
+      "description": "Detect lsass memory access using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Credential dumping",
+      "detection_patterns": [
+        "lsass.exe",
+        "PROCESS_VM_READ",
+        "GrantedAccess"
+      ],
+      "match_context": {
+        "process_or_service": "unknown process",
+        "telemetry_source": "Windows Sysmon",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Critical",
+      "technique_id": "T1003.001",
+      "tactic": "Credential Access",
+      "data_sources": [
+        "Windows Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-058",
+      "rule_name": "LSASS Memory Access — Burst",
+      "description": "Detect lsass memory access using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Credential dumping",
+      "detection_patterns": [
+        "lsass.exe",
+        "PROCESS_VM_READ",
+        "GrantedAccess"
+      ],
+      "match_context": {
+        "process_or_service": "unknown process",
+        "telemetry_source": "Windows Sysmon",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "Critical",
+      "technique_id": "T1003.001",
+      "tactic": "Credential Access",
+      "data_sources": [
+        "Windows Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-059",
+      "rule_name": "LSASS Memory Access — Off-hours",
+      "description": "Detect lsass memory access using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Credential dumping",
+      "detection_patterns": [
+        "lsass.exe",
+        "PROCESS_VM_READ",
+        "GrantedAccess"
+      ],
+      "match_context": {
+        "process_or_service": "unknown process",
+        "telemetry_source": "Windows Sysmon",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "Critical",
+      "technique_id": "T1003.001",
+      "tactic": "Credential Access",
+      "data_sources": [
+        "Windows Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-060",
+      "rule_name": "LSASS Memory Access — Cross-source",
+      "description": "Detect lsass memory access using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Credential dumping",
+      "detection_patterns": [
+        "lsass.exe",
+        "PROCESS_VM_READ",
+        "GrantedAccess"
+      ],
+      "match_context": {
+        "process_or_service": "unknown process",
+        "telemetry_source": "Windows Sysmon",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "Critical",
+      "technique_id": "T1003.001",
+      "tactic": "Credential Access",
+      "data_sources": [
+        "Windows Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-061",
+      "rule_name": "Windows Security Log Cleared — Baseline",
+      "description": "Detect windows security log cleared using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Audit log tampering",
+      "detection_patterns": [
+        "1102",
+        "wevtutil cl Security",
+        "Clear-EventLog"
+      ],
+      "match_context": {
+        "process_or_service": "wevtutil.exe",
+        "telemetry_source": "Windows Security",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1070.001",
+      "tactic": "Defense Evasion",
+      "data_sources": [
+        "Windows Security"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-062",
+      "rule_name": "Windows Security Log Cleared — Burst",
+      "description": "Detect windows security log cleared using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Audit log tampering",
+      "detection_patterns": [
+        "1102",
+        "wevtutil cl Security",
+        "Clear-EventLog"
+      ],
+      "match_context": {
+        "process_or_service": "wevtutil.exe",
+        "telemetry_source": "Windows Security",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1070.001",
+      "tactic": "Defense Evasion",
+      "data_sources": [
+        "Windows Security"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-063",
+      "rule_name": "Windows Security Log Cleared — Off-hours",
+      "description": "Detect windows security log cleared using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Audit log tampering",
+      "detection_patterns": [
+        "1102",
+        "wevtutil cl Security",
+        "Clear-EventLog"
+      ],
+      "match_context": {
+        "process_or_service": "wevtutil.exe",
+        "telemetry_source": "Windows Security",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1070.001",
+      "tactic": "Defense Evasion",
+      "data_sources": [
+        "Windows Security"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-064",
+      "rule_name": "Windows Security Log Cleared — Cross-source",
+      "description": "Detect windows security log cleared using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Audit log tampering",
+      "detection_patterns": [
+        "1102",
+        "wevtutil cl Security",
+        "Clear-EventLog"
+      ],
+      "match_context": {
+        "process_or_service": "wevtutil.exe",
+        "telemetry_source": "Windows Security",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1070.001",
+      "tactic": "Defense Evasion",
+      "data_sources": [
+        "Windows Security"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-065",
+      "rule_name": "RDP Brute Force — Baseline",
+      "description": "Detect rdp brute force using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Password guessing",
+      "detection_patterns": [
+        "4625",
+        "LogonType=10",
+        "RemoteInteractive"
+      ],
+      "match_context": {
+        "process_or_service": "TermService",
+        "telemetry_source": "Windows Security",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1110.001",
+      "tactic": "Credential Access",
+      "data_sources": [
+        "Windows Security"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-066",
+      "rule_name": "RDP Brute Force — Burst",
+      "description": "Detect rdp brute force using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Password guessing",
+      "detection_patterns": [
+        "4625",
+        "LogonType=10",
+        "RemoteInteractive"
+      ],
+      "match_context": {
+        "process_or_service": "TermService",
+        "telemetry_source": "Windows Security",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1110.001",
+      "tactic": "Credential Access",
+      "data_sources": [
+        "Windows Security"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-067",
+      "rule_name": "RDP Brute Force — Off-hours",
+      "description": "Detect rdp brute force using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Password guessing",
+      "detection_patterns": [
+        "4625",
+        "LogonType=10",
+        "RemoteInteractive"
+      ],
+      "match_context": {
+        "process_or_service": "TermService",
+        "telemetry_source": "Windows Security",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1110.001",
+      "tactic": "Credential Access",
+      "data_sources": [
+        "Windows Security"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-068",
+      "rule_name": "RDP Brute Force — Cross-source",
+      "description": "Detect rdp brute force using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Password guessing",
+      "detection_patterns": [
+        "4625",
+        "LogonType=10",
+        "RemoteInteractive"
+      ],
+      "match_context": {
+        "process_or_service": "TermService",
+        "telemetry_source": "Windows Security",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1110.001",
+      "tactic": "Credential Access",
+      "data_sources": [
+        "Windows Security"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-069",
+      "rule_name": "WMI Remote Process Creation — Baseline",
+      "description": "Detect wmi remote process creation using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Remote management abuse",
+      "detection_patterns": [
+        "WmiPrvSE",
+        "wmic process call create",
+        "Win32_Process"
+      ],
+      "match_context": {
+        "process_or_service": "WmiPrvSE.exe",
+        "telemetry_source": "Windows Sysmon",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1047",
+      "tactic": "Execution; Lateral Movement",
+      "data_sources": [
+        "Windows Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-070",
+      "rule_name": "WMI Remote Process Creation — Burst",
+      "description": "Detect wmi remote process creation using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Remote management abuse",
+      "detection_patterns": [
+        "WmiPrvSE",
+        "wmic process call create",
+        "Win32_Process"
+      ],
+      "match_context": {
+        "process_or_service": "WmiPrvSE.exe",
+        "telemetry_source": "Windows Sysmon",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1047",
+      "tactic": "Execution; Lateral Movement",
+      "data_sources": [
+        "Windows Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-071",
+      "rule_name": "WMI Remote Process Creation — Off-hours",
+      "description": "Detect wmi remote process creation using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Remote management abuse",
+      "detection_patterns": [
+        "WmiPrvSE",
+        "wmic process call create",
+        "Win32_Process"
+      ],
+      "match_context": {
+        "process_or_service": "WmiPrvSE.exe",
+        "telemetry_source": "Windows Sysmon",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1047",
+      "tactic": "Execution; Lateral Movement",
+      "data_sources": [
+        "Windows Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-072",
+      "rule_name": "WMI Remote Process Creation — Cross-source",
+      "description": "Detect wmi remote process creation using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Remote management abuse",
+      "detection_patterns": [
+        "WmiPrvSE",
+        "wmic process call create",
+        "Win32_Process"
+      ],
+      "match_context": {
+        "process_or_service": "WmiPrvSE.exe",
+        "telemetry_source": "Windows Sysmon",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1047",
+      "tactic": "Execution; Lateral Movement",
+      "data_sources": [
+        "Windows Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-073",
+      "rule_name": "Office Spawns Script Interpreter — Baseline",
+      "description": "Detect office spawns script interpreter using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Malicious document execution",
+      "detection_patterns": [
+        "WINWORD.EXE",
+        "powershell.exe",
+        "wscript.exe",
+        "mshta.exe"
+      ],
+      "match_context": {
+        "process_or_service": "WINWORD.EXE",
+        "telemetry_source": "Windows Sysmon",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Critical",
+      "technique_id": "T1204.002",
+      "tactic": "Execution",
+      "data_sources": [
+        "Windows Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-074",
+      "rule_name": "Office Spawns Script Interpreter — Burst",
+      "description": "Detect office spawns script interpreter using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Malicious document execution",
+      "detection_patterns": [
+        "WINWORD.EXE",
+        "powershell.exe",
+        "wscript.exe",
+        "mshta.exe"
+      ],
+      "match_context": {
+        "process_or_service": "WINWORD.EXE",
+        "telemetry_source": "Windows Sysmon",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "Critical",
+      "technique_id": "T1204.002",
+      "tactic": "Execution",
+      "data_sources": [
+        "Windows Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-075",
+      "rule_name": "Office Spawns Script Interpreter — Off-hours",
+      "description": "Detect office spawns script interpreter using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Malicious document execution",
+      "detection_patterns": [
+        "WINWORD.EXE",
+        "powershell.exe",
+        "wscript.exe",
+        "mshta.exe"
+      ],
+      "match_context": {
+        "process_or_service": "WINWORD.EXE",
+        "telemetry_source": "Windows Sysmon",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "Critical",
+      "technique_id": "T1204.002",
+      "tactic": "Execution",
+      "data_sources": [
+        "Windows Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-076",
+      "rule_name": "Office Spawns Script Interpreter — Cross-source",
+      "description": "Detect office spawns script interpreter using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Malicious document execution",
+      "detection_patterns": [
+        "WINWORD.EXE",
+        "powershell.exe",
+        "wscript.exe",
+        "mshta.exe"
+      ],
+      "match_context": {
+        "process_or_service": "WINWORD.EXE",
+        "telemetry_source": "Windows Sysmon",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "Critical",
+      "technique_id": "T1204.002",
+      "tactic": "Execution",
+      "data_sources": [
+        "Windows Sysmon"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-077",
+      "rule_name": "Web Shell File Created — Baseline",
+      "description": "Detect web shell file created using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Compromised web application",
+      "detection_patterns": [
+        ".php",
+        "webshell",
+        "/var/www/",
+        "uploads"
+      ],
+      "match_context": {
+        "process_or_service": "nginx/apache",
+        "telemetry_source": "Web access/FIM",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Critical",
+      "technique_id": "T1505.003",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Web access/FIM"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-078",
+      "rule_name": "Web Shell File Created — Burst",
+      "description": "Detect web shell file created using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Compromised web application",
+      "detection_patterns": [
+        ".php",
+        "webshell",
+        "/var/www/",
+        "uploads"
+      ],
+      "match_context": {
+        "process_or_service": "nginx/apache",
+        "telemetry_source": "Web access/FIM",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "Critical",
+      "technique_id": "T1505.003",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Web access/FIM"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-079",
+      "rule_name": "Web Shell File Created — Off-hours",
+      "description": "Detect web shell file created using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Compromised web application",
+      "detection_patterns": [
+        ".php",
+        "webshell",
+        "/var/www/",
+        "uploads"
+      ],
+      "match_context": {
+        "process_or_service": "nginx/apache",
+        "telemetry_source": "Web access/FIM",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "Critical",
+      "technique_id": "T1505.003",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Web access/FIM"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-080",
+      "rule_name": "Web Shell File Created — Cross-source",
+      "description": "Detect web shell file created using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Compromised web application",
+      "detection_patterns": [
+        ".php",
+        "webshell",
+        "/var/www/",
+        "uploads"
+      ],
+      "match_context": {
+        "process_or_service": "nginx/apache",
+        "telemetry_source": "Web access/FIM",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "Critical",
+      "technique_id": "T1505.003",
+      "tactic": "Persistence",
+      "data_sources": [
+        "Web access/FIM"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-081",
+      "rule_name": "Web Command Injection — Baseline",
+      "description": "Detect web command injection using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Unpatched internet-facing application",
+      "detection_patterns": [
+        ";id",
+        "|whoami",
+        "/bin/sh",
+        "cmd.exe"
+      ],
+      "match_context": {
+        "process_or_service": "nginx/apache",
+        "telemetry_source": "Web access/EDR",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Critical",
+      "technique_id": "T1190",
+      "tactic": "Initial Access",
+      "data_sources": [
+        "Web access/EDR"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-082",
+      "rule_name": "Web Command Injection — Burst",
+      "description": "Detect web command injection using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Unpatched internet-facing application",
+      "detection_patterns": [
+        ";id",
+        "|whoami",
+        "/bin/sh",
+        "cmd.exe"
+      ],
+      "match_context": {
+        "process_or_service": "nginx/apache",
+        "telemetry_source": "Web access/EDR",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "Critical",
+      "technique_id": "T1190",
+      "tactic": "Initial Access",
+      "data_sources": [
+        "Web access/EDR"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-083",
+      "rule_name": "Web Command Injection — Off-hours",
+      "description": "Detect web command injection using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Unpatched internet-facing application",
+      "detection_patterns": [
+        ";id",
+        "|whoami",
+        "/bin/sh",
+        "cmd.exe"
+      ],
+      "match_context": {
+        "process_or_service": "nginx/apache",
+        "telemetry_source": "Web access/EDR",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "Critical",
+      "technique_id": "T1190",
+      "tactic": "Initial Access",
+      "data_sources": [
+        "Web access/EDR"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-084",
+      "rule_name": "Web Command Injection — Cross-source",
+      "description": "Detect web command injection using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Unpatched internet-facing application",
+      "detection_patterns": [
+        ";id",
+        "|whoami",
+        "/bin/sh",
+        "cmd.exe"
+      ],
+      "match_context": {
+        "process_or_service": "nginx/apache",
+        "telemetry_source": "Web access/EDR",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "Critical",
+      "technique_id": "T1190",
+      "tactic": "Initial Access",
+      "data_sources": [
+        "Web access/EDR"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-085",
+      "rule_name": "SQL Injection Pattern — Baseline",
+      "description": "Detect sql injection pattern using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Unsafe input handling / SQL injection",
+      "detection_patterns": [
+        "UNION SELECT",
+        "' OR 1=1",
+        "information_schema"
+      ],
+      "match_context": {
+        "process_or_service": "nginx/apache",
+        "telemetry_source": "WAF/web access",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1190",
+      "tactic": "Initial Access",
+      "data_sources": [
+        "WAF/web access"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-086",
+      "rule_name": "SQL Injection Pattern — Burst",
+      "description": "Detect sql injection pattern using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Unsafe input handling / SQL injection",
+      "detection_patterns": [
+        "UNION SELECT",
+        "' OR 1=1",
+        "information_schema"
+      ],
+      "match_context": {
+        "process_or_service": "nginx/apache",
+        "telemetry_source": "WAF/web access",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1190",
+      "tactic": "Initial Access",
+      "data_sources": [
+        "WAF/web access"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-087",
+      "rule_name": "SQL Injection Pattern — Off-hours",
+      "description": "Detect sql injection pattern using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Unsafe input handling / SQL injection",
+      "detection_patterns": [
+        "UNION SELECT",
+        "' OR 1=1",
+        "information_schema"
+      ],
+      "match_context": {
+        "process_or_service": "nginx/apache",
+        "telemetry_source": "WAF/web access",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1190",
+      "tactic": "Initial Access",
+      "data_sources": [
+        "WAF/web access"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-088",
+      "rule_name": "SQL Injection Pattern — Cross-source",
+      "description": "Detect sql injection pattern using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Unsafe input handling / SQL injection",
+      "detection_patterns": [
+        "UNION SELECT",
+        "' OR 1=1",
+        "information_schema"
+      ],
+      "match_context": {
+        "process_or_service": "nginx/apache",
+        "telemetry_source": "WAF/web access",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1190",
+      "tactic": "Initial Access",
+      "data_sources": [
+        "WAF/web access"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-089",
+      "rule_name": "DNS Tunneling Indicators — Baseline",
+      "description": "Detect dns tunneling indicators using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Covert DNS communication",
+      "detection_patterns": [
+        "TXT",
+        "long query",
+        "high entropy",
+        "NXDOMAIN"
+      ],
+      "match_context": {
+        "process_or_service": "dns",
+        "telemetry_source": "DNS logs",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1071.004",
+      "tactic": "Command and Control",
+      "data_sources": [
+        "DNS logs"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-090",
+      "rule_name": "DNS Tunneling Indicators — Burst",
+      "description": "Detect dns tunneling indicators using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Covert DNS communication",
+      "detection_patterns": [
+        "TXT",
+        "long query",
+        "high entropy",
+        "NXDOMAIN"
+      ],
+      "match_context": {
+        "process_or_service": "dns",
+        "telemetry_source": "DNS logs",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1071.004",
+      "tactic": "Command and Control",
+      "data_sources": [
+        "DNS logs"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-091",
+      "rule_name": "DNS Tunneling Indicators — Off-hours",
+      "description": "Detect dns tunneling indicators using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Covert DNS communication",
+      "detection_patterns": [
+        "TXT",
+        "long query",
+        "high entropy",
+        "NXDOMAIN"
+      ],
+      "match_context": {
+        "process_or_service": "dns",
+        "telemetry_source": "DNS logs",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1071.004",
+      "tactic": "Command and Control",
+      "data_sources": [
+        "DNS logs"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-092",
+      "rule_name": "DNS Tunneling Indicators — Cross-source",
+      "description": "Detect dns tunneling indicators using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Covert DNS communication",
+      "detection_patterns": [
+        "TXT",
+        "long query",
+        "high entropy",
+        "NXDOMAIN"
+      ],
+      "match_context": {
+        "process_or_service": "dns",
+        "telemetry_source": "DNS logs",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1071.004",
+      "tactic": "Command and Control",
+      "data_sources": [
+        "DNS logs"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-093",
+      "rule_name": "Rare External HTTP Beaconing — Baseline",
+      "description": "Detect rare external http beaconing using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Suspicious HTTP C2",
+      "detection_patterns": [
+        "periodic interval",
+        "rare domain",
+        "HTTP GET"
+      ],
+      "match_context": {
+        "process_or_service": "proxy",
+        "telemetry_source": "Proxy/netflow",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Medium",
+      "technique_id": "T1071.001",
+      "tactic": "Command and Control",
+      "data_sources": [
+        "Proxy/netflow"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-094",
+      "rule_name": "Rare External HTTP Beaconing — Burst",
+      "description": "Detect rare external http beaconing using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Suspicious HTTP C2",
+      "detection_patterns": [
+        "periodic interval",
+        "rare domain",
+        "HTTP GET"
+      ],
+      "match_context": {
+        "process_or_service": "proxy",
+        "telemetry_source": "Proxy/netflow",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "High",
+      "technique_id": "T1071.001",
+      "tactic": "Command and Control",
+      "data_sources": [
+        "Proxy/netflow"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-095",
+      "rule_name": "Rare External HTTP Beaconing — Off-hours",
+      "description": "Detect rare external http beaconing using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Suspicious HTTP C2",
+      "detection_patterns": [
+        "periodic interval",
+        "rare domain",
+        "HTTP GET"
+      ],
+      "match_context": {
+        "process_or_service": "proxy",
+        "telemetry_source": "Proxy/netflow",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "High",
+      "technique_id": "T1071.001",
+      "tactic": "Command and Control",
+      "data_sources": [
+        "Proxy/netflow"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-096",
+      "rule_name": "Rare External HTTP Beaconing — Cross-source",
+      "description": "Detect rare external http beaconing using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Suspicious HTTP C2",
+      "detection_patterns": [
+        "periodic interval",
+        "rare domain",
+        "HTTP GET"
+      ],
+      "match_context": {
+        "process_or_service": "proxy",
+        "telemetry_source": "Proxy/netflow",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "High",
+      "technique_id": "T1071.001",
+      "tactic": "Command and Control",
+      "data_sources": [
+        "Proxy/netflow"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-097",
+      "rule_name": "Cloud Access Key Created — Baseline",
+      "description": "Detect cloud access key created using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Cloud credential persistence",
+      "detection_patterns": [
+        "CreateAccessKey",
+        "access key created",
+        "new key"
+      ],
+      "match_context": {
+        "process_or_service": "cloud audit",
+        "telemetry_source": "CloudTrail/IdP",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Critical",
+      "technique_id": "T1098.001",
+      "tactic": "Persistence",
+      "data_sources": [
+        "CloudTrail/IdP"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-098",
+      "rule_name": "Cloud Access Key Created — Burst",
+      "description": "Detect cloud access key created using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Cloud credential persistence",
+      "detection_patterns": [
+        "CreateAccessKey",
+        "access key created",
+        "new key"
+      ],
+      "match_context": {
+        "process_or_service": "cloud audit",
+        "telemetry_source": "CloudTrail/IdP",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "Critical",
+      "technique_id": "T1098.001",
+      "tactic": "Persistence",
+      "data_sources": [
+        "CloudTrail/IdP"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-099",
+      "rule_name": "Cloud Access Key Created — Off-hours",
+      "description": "Detect cloud access key created using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Cloud credential persistence",
+      "detection_patterns": [
+        "CreateAccessKey",
+        "access key created",
+        "new key"
+      ],
+      "match_context": {
+        "process_or_service": "cloud audit",
+        "telemetry_source": "CloudTrail/IdP",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "Critical",
+      "technique_id": "T1098.001",
+      "tactic": "Persistence",
+      "data_sources": [
+        "CloudTrail/IdP"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-100",
+      "rule_name": "Cloud Access Key Created — Cross-source",
+      "description": "Detect cloud access key created using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Cloud credential persistence",
+      "detection_patterns": [
+        "CreateAccessKey",
+        "access key created",
+        "new key"
+      ],
+      "match_context": {
+        "process_or_service": "cloud audit",
+        "telemetry_source": "CloudTrail/IdP",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "Critical",
+      "technique_id": "T1098.001",
+      "tactic": "Persistence",
+      "data_sources": [
+        "CloudTrail/IdP"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-101",
+      "rule_name": "Cloud Storage Made Public — Baseline",
+      "description": "Detect cloud storage made public using baseline evidence. Single event with matching process/account fields.",
+      "target_vulnerability": "Public cloud data exposure",
+      "detection_patterns": [
+        "PutBucketAcl",
+        "AllUsers",
+        "publicAccess"
+      ],
+      "match_context": {
+        "process_or_service": "cloud audit",
+        "telemetry_source": "Cloud audit",
+        "variant": "Baseline",
+        "condition": "single event with matching process/account fields",
+        "evidence_to_validate": "event count and identity fields"
+      },
+      "severity": "Critical",
+      "technique_id": "T1530",
+      "tactic": "Collection",
+      "data_sources": [
+        "Cloud audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-102",
+      "rule_name": "Cloud Storage Made Public — Burst",
+      "description": "Detect cloud storage made public using burst evidence. Repeated events within a short time window.",
+      "target_vulnerability": "Public cloud data exposure",
+      "detection_patterns": [
+        "PutBucketAcl",
+        "AllUsers",
+        "publicAccess"
+      ],
+      "match_context": {
+        "process_or_service": "cloud audit",
+        "telemetry_source": "Cloud audit",
+        "variant": "Burst",
+        "condition": "repeated events within a short time window",
+        "evidence_to_validate": "event frequency and source correlation"
+      },
+      "severity": "Critical",
+      "technique_id": "T1530",
+      "tactic": "Collection",
+      "data_sources": [
+        "Cloud audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-103",
+      "rule_name": "Cloud Storage Made Public — Off-hours",
+      "description": "Detect cloud storage made public using off-hours evidence. Event occurs outside the entity's normal activity window.",
+      "target_vulnerability": "Public cloud data exposure",
+      "detection_patterns": [
+        "PutBucketAcl",
+        "AllUsers",
+        "publicAccess"
+      ],
+      "match_context": {
+        "process_or_service": "cloud audit",
+        "telemetry_source": "Cloud audit",
+        "variant": "Off-hours",
+        "condition": "event occurs outside the entity's normal activity window",
+        "evidence_to_validate": "timestamp and user/service baseline"
+      },
+      "severity": "Critical",
+      "technique_id": "T1530",
+      "tactic": "Collection",
+      "data_sources": [
+        "Cloud audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-104",
+      "rule_name": "Cloud Storage Made Public — Cross-source",
+      "description": "Detect cloud storage made public using cross-source evidence. Related evidence appears in a second telemetry source.",
+      "target_vulnerability": "Public cloud data exposure",
+      "detection_patterns": [
+        "PutBucketAcl",
+        "AllUsers",
+        "publicAccess"
+      ],
+      "match_context": {
+        "process_or_service": "cloud audit",
+        "telemetry_source": "Cloud audit",
+        "variant": "Cross-source",
+        "condition": "related evidence appears in a second telemetry source",
+        "evidence_to_validate": "correlation of host, user, source IP, and time"
+      },
+      "severity": "Critical",
+      "technique_id": "T1530",
+      "tactic": "Collection",
+      "data_sources": [
+        "Cloud audit"
+      ],
+      "false_positive_notes": "Validate approved administration, maintenance windows, known scanners, service accounts, and expected automation before escalation.",
+      "response_hint": "Preserve the event and related telemetry; validate the account, host, source, process ancestry, and change record before containment.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-105",
+      "rule_name": "Unsecured Credentials in Files — Baseline",
+      "description": "Detect unauthorized access to secret-bearing configuration or environment files.",
+      "target_vulnerability": "Unsecured credentials in files",
+      "detection_patterns": [
+        "<conceptual_placeholder>"
+      ],
+      "match_context": {
+        "process_or_service": "auditd/sysmon",
+        "telemetry_source": "Linux audit / Windows Sysmon",
+        "variant": "Baseline",
+        "condition": "single read event against sensitive credential file",
+        "evidence_to_validate": "file path and initiating process"
+      },
+      "severity": "High",
+      "technique_id": "T1552",
+      "tactic": "Credential Access",
+      "data_sources": [
+        "Linux audit",
+        "Windows Sysmon"
+      ],
+      "false_positive_notes": "Validate authorized service startup and deployment accounts.",
+      "response_hint": "Rotate exposed credentials and restrict file permissions.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-106",
+      "rule_name": "Endpoint Security Control Disabled — Baseline",
+      "description": "Detect impairment or modification of endpoint antivirus and tamper controls.",
+      "target_vulnerability": "Security control impairment",
+      "detection_patterns": [
+        "<conceptual_placeholder>"
+      ],
+      "match_context": {
+        "process_or_service": "security service",
+        "telemetry_source": "Endpoint / Sysmon",
+        "variant": "Baseline",
+        "condition": "single modification or stop event on endpoint defense",
+        "evidence_to_validate": "command context and user identity"
+      },
+      "severity": "Critical",
+      "technique_id": "T1562",
+      "tactic": "Defense Impairment",
+      "data_sources": [
+        "Windows Sysmon",
+        "Endpoint logs"
+      ],
+      "false_positive_notes": "Confirm against approved maintenance windows.",
+      "response_hint": "Restore endpoint protections and verify host integrity.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-107",
+      "rule_name": "Mass File Encryption Activity — Burst",
+      "description": "Detect rapid file modification patterns indicative of ransomware impact.",
+      "target_vulnerability": "Destructive file encryption",
+      "detection_patterns": [
+        "<conceptual_placeholder>"
+      ],
+      "match_context": {
+        "process_or_service": "file monitor",
+        "telemetry_source": "Windows Sysmon / FIM",
+        "variant": "Burst",
+        "condition": "repeated rapid file renames within a short window",
+        "evidence_to_validate": "process ancestry and backup status"
+      },
+      "severity": "Critical",
+      "technique_id": "T1486",
+      "tactic": "Impact",
+      "data_sources": [
+        "Windows Sysmon",
+        "FIM"
+      ],
+      "false_positive_notes": "Rule out authorized archive or disk encryption jobs.",
+      "response_hint": "Isolate affected host and validate offline backup recovery.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-108",
+      "rule_name": "Internal Network Service Discovery — Burst",
+      "description": "Detect single internal source scanning multiple ports or hosts.",
+      "target_vulnerability": "Internal network reconnaissance",
+      "detection_patterns": [
+        "<conceptual_placeholder>"
+      ],
+      "match_context": {
+        "process_or_service": "firewall",
+        "telemetry_source": "Firewall / Netflow",
+        "variant": "Burst",
+        "condition": "repeated connection attempts across multiple ports",
+        "evidence_to_validate": "source IP and destination fan-out"
+      },
+      "severity": "Medium",
+      "technique_id": "T1046",
+      "tactic": "Discovery",
+      "data_sources": [
+        "Firewall logs",
+        "Netflow"
+      ],
+      "false_positive_notes": "Exclude authorized vulnerability scanner hosts.",
+      "response_hint": "Inspect source host for prior compromise indicators.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-109",
+      "rule_name": "Unauthorized Remote Access Software — Baseline",
+      "description": "Detect installation or execution of unapproved remote support tools.",
+      "target_vulnerability": "Unapproved remote administration",
+      "detection_patterns": [
+        "<conceptual_placeholder>"
+      ],
+      "match_context": {
+        "process_or_service": "remote utility",
+        "telemetry_source": "Windows Sysmon / Proxy",
+        "variant": "Baseline",
+        "condition": "single execution of non-standard remote management binary",
+        "evidence_to_validate": "binary hash, user account, and outbound session"
+      },
+      "severity": "High",
+      "technique_id": "T1219",
+      "tactic": "Command and Control",
+      "data_sources": [
+        "Windows Sysmon",
+        "Proxy/netflow"
+      ],
+      "false_positive_notes": "Verify against approved IT helpdesk tool inventory.",
+      "response_hint": "Terminate unauthorized remote session and block binary execution.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    },
+    {
+      "rule_id": "LAB-110",
+      "rule_name": "System Firewall Rule Disabled or Flushed — Baseline",
+      "description": "Detect disabling of host firewall service or flushing of traffic rules.",
+      "target_vulnerability": "Host firewall tampering",
+      "detection_patterns": [
+        "<conceptual_placeholder>"
+      ],
+      "match_context": {
+        "process_or_service": "firewall service",
+        "telemetry_source": "Linux audit / Windows Security",
+        "variant": "Baseline",
+        "condition": "single event modifying firewall state or policy",
+        "evidence_to_validate": "initiating user and change ticket record"
+      },
+      "severity": "High",
+      "technique_id": "T1686",
+      "tactic": "Defense Impairment",
+      "data_sources": [
+        "Linux audit",
+        "Windows Security"
+      ],
+      "false_positive_notes": "Validate against scheduled network maintenance.",
+      "response_hint": "Re-enable host firewall policy and audit recent network connections.",
+      "benchmark_label": "synthetic_detection_example",
+      "rule_origin": "project-authored synthetic rule; not an official vendor rule",
+      "mapping_confidence": "illustrative; confirm ATT&CK mapping against observed behavior"
+    }
+  ]
+}

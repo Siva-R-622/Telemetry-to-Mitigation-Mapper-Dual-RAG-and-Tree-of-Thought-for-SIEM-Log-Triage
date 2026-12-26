@@ -1,0 +1,838 @@
+{
+  "corpus_name": "MITRE ATT&CK Enterprise Mitigation Knowledge Base",
+  "version": "2.0",
+  "mitigation_count": 44,
+  "technique_count": 25,
+  "mitigations": [
+    {
+      "mitigation_id": "M1013",
+      "mitigation_name": "Application Developer Guidance",
+      "description": "Provide developers with secure coding standards to prevent injection and authentication flaws.",
+      "related_technique_ids": [
+        "T1190",
+        "T1059"
+      ],
+      "actionable_controls": "Enforce parameterized queries, strict input validation, and secure code reviews."
+    },
+    {
+      "mitigation_id": "M1015",
+      "mitigation_name": "Active Directory Configuration",
+      "description": "Harden Active Directory domain settings, Kerberos policies, and group permissions.",
+      "related_technique_ids": [
+        "T1558",
+        "T1078",
+        "T1098"
+      ],
+      "actionable_controls": "Enforce strong Kerberos encryption, restrict domain delegation, and audit privileged group changes."
+    },
+    {
+      "mitigation_id": "M1016",
+      "mitigation_name": "Vulnerability Scanning",
+      "description": "Identify vulnerabilities, misconfigurations, and unpatched systems through regular scanning.",
+      "related_technique_ids": [
+        "T1190",
+        "T1210",
+        "T1203"
+      ],
+      "actionable_controls": "Scan internet-facing applications and internal services; validate findings and track remediation."
+    },
+    {
+      "mitigation_id": "M1017",
+      "mitigation_name": "User Training",
+      "description": "Educate staff on threats relying on human interaction, malicious attachments, and unsafe scripts.",
+      "related_technique_ids": [
+        "T1566",
+        "T1204"
+      ],
+      "actionable_controls": "Train users to identify phishing attachments and suspicious documents; enforce clear reporting."
+    },
+    {
+      "mitigation_id": "M1018",
+      "mitigation_name": "User Account Management",
+      "description": "Manage account creation, modification, use, permissions, and deactivation; remove stale accounts.",
+      "related_technique_ids": [
+        "T1078",
+        "T1087",
+        "T1098",
+        "T1136",
+        "T1547",
+        "T1543"
+      ],
+      "actionable_controls": "Disable inactive accounts; enforce named identities; review privileges; alert on account changes."
+    },
+    {
+      "mitigation_id": "M1019",
+      "mitigation_name": "Threat Intelligence Program",
+      "description": "Collect and operationalize threat intelligence to identify malicious infrastructure and behaviors.",
+      "related_technique_ids": [
+        "T1071",
+        "T1566",
+        "T1190"
+      ],
+      "actionable_controls": "Ingest vetted threat feeds into SIEM and firewall controls; hunt for emerging campaign indicators."
+    },
+    {
+      "mitigation_id": "M1020",
+      "mitigation_name": "SSL/TLS Inspection",
+      "description": "Inspect encrypted network traffic at authorized boundaries to detect covert command-and-control.",
+      "related_technique_ids": [
+        "T1071",
+        "T1567",
+        "T1105"
+      ],
+      "actionable_controls": "Inspect outbound TLS traffic through enterprise proxies while respecting privacy exemptions."
+    },
+    {
+      "mitigation_id": "M1021",
+      "mitigation_name": "Restrict Web-Based Content",
+      "description": "Limit access to malicious or unapproved web content and downloads.",
+      "related_technique_ids": [
+        "T1566",
+        "T1105",
+        "T1071",
+        "T1204"
+      ],
+      "actionable_controls": "Use DNS and web filtering; block untrusted destinations; control browser downloads and extensions."
+    },
+    {
+      "mitigation_id": "M1022",
+      "mitigation_name": "Restrict File and Directory Permissions",
+      "description": "Limit read, write, and execute rights on sensitive files and directories.",
+      "related_technique_ids": [
+        "T1003",
+        "T1552",
+        "T1505",
+        "T1547",
+        "T1098"
+      ],
+      "actionable_controls": "Protect credential stores, web roots, SSH keys, and configuration files with least privilege."
+    },
+    {
+      "mitigation_id": "M1024",
+      "mitigation_name": "Restrict Registry Permissions",
+      "description": "Limit write and modification rights on sensitive Windows Registry keys.",
+      "related_technique_ids": [
+        "T1547",
+        "T1543",
+        "T1562"
+      ],
+      "actionable_controls": "Restrict write permissions on startup and service configuration registry keys to administrators."
+    },
+    {
+      "mitigation_id": "M1025",
+      "mitigation_name": "Privileged Process Integrity",
+      "description": "Protect highly privileged processes from tampering, injection, and compromise.",
+      "related_technique_ids": [
+        "T1055",
+        "T1003",
+        "T1547"
+      ],
+      "actionable_controls": "Enable process protections; restrict debug rights; monitor cross-process access to credential processes."
+    },
+    {
+      "mitigation_id": "M1026",
+      "mitigation_name": "Privileged Account Management",
+      "description": "Restrict and monitor privileged accounts such as root, SYSTEM, and administrators.",
+      "related_technique_ids": [
+        "T1021",
+        "T1053",
+        "T1543",
+        "T1548",
+        "T1098",
+        "T1136",
+        "T1047"
+      ],
+      "actionable_controls": "Use separate admin accounts; apply just-in-time elevation; restrict sudo and service control."
+    },
+    {
+      "mitigation_id": "M1027",
+      "mitigation_name": "Password Policies",
+      "description": "Enforce secure password policy and reduce weak, reused, or guessable credentials.",
+      "related_technique_ids": [
+        "T1110",
+        "T1078",
+        "T1133"
+      ],
+      "actionable_controls": "Require long unique passwords; block compromised passwords; rate-limit authentication attempts."
+    },
+    {
+      "mitigation_id": "M1028",
+      "mitigation_name": "Operating System Configuration",
+      "description": "Harden default operating-system settings and reduce exposed functionality.",
+      "related_technique_ids": [
+        "T1059",
+        "T1547",
+        "T1548",
+        "T1562",
+        "T1686",
+        "T1543"
+      ],
+      "actionable_controls": "Disable unnecessary services; harden SSH and scripting engines; enforce audit and firewall baselines."
+    },
+    {
+      "mitigation_id": "M1029",
+      "mitigation_name": "Remote Data Storage",
+      "description": "Store critical data and logs off-host to reduce tampering and destruction risk.",
+      "related_technique_ids": [
+        "T1070",
+        "T1490",
+        "T1562",
+        "T1685"
+      ],
+      "actionable_controls": "Forward logs to protected collectors; use immutable storage; restrict deletion rights."
+    },
+    {
+      "mitigation_id": "M1030",
+      "mitigation_name": "Network Segmentation",
+      "description": "Separate networks and constrain communication between security zones.",
+      "related_technique_ids": [
+        "T1021",
+        "T1046",
+        "T1071",
+        "T1190",
+        "T1610"
+      ],
+      "actionable_controls": "Separate user, server, and management zones; require monitored jump hosts for sensitive segments."
+    },
+    {
+      "mitigation_id": "M1031",
+      "mitigation_name": "Network Intrusion Prevention",
+      "description": "Deploy inline intrusion prevention systems to detect and block exploit payloads and C2 traffic.",
+      "related_technique_ids": [
+        "T1190",
+        "T1071",
+        "T1046"
+      ],
+      "actionable_controls": "Enable updated IPS signatures at network boundaries and alert on blocked exploit attempts."
+    },
+    {
+      "mitigation_id": "M1032",
+      "mitigation_name": "Multi-factor Authentication",
+      "description": "Require multiple independent verification factors for account access.",
+      "related_technique_ids": [
+        "T1078",
+        "T1110",
+        "T1133",
+        "T1550"
+      ],
+      "actionable_controls": "Require phishing-resistant MFA for administrators and remote access; protect recovery flows."
+    },
+    {
+      "mitigation_id": "M1033",
+      "mitigation_name": "Limit Software Installation",
+      "description": "Prevent unauthorized software and remote tool installation through allowlists and least privilege.",
+      "related_technique_ids": [
+        "T1219",
+        "T1072",
+        "T1204"
+      ],
+      "actionable_controls": "Restrict local installation rights; maintain an approved software inventory; alert on unapproved tools."
+    },
+    {
+      "mitigation_id": "M1034",
+      "mitigation_name": "Limit Hardware Installation",
+      "description": "Restrict unauthorized peripheral and removable media connections.",
+      "related_technique_ids": [
+        "T1200",
+        "T1052"
+      ],
+      "actionable_controls": "Block unapproved removable storage devices via endpoint policy and audit hardware attachments."
+    },
+    {
+      "mitigation_id": "M1035",
+      "mitigation_name": "Limit Access to Resource Over Network",
+      "description": "Restrict network access to resources to users and systems with a business need.",
+      "related_technique_ids": [
+        "T1021",
+        "T1133",
+        "T1046",
+        "T1047",
+        "T1219",
+        "T1550"
+      ],
+      "actionable_controls": "Limit RDP, SSH, and SMB management interfaces; use gateways and posture-based access controls."
+    },
+    {
+      "mitigation_id": "M1036",
+      "mitigation_name": "Account Use Policies",
+      "description": "Define and enforce how and when accounts may be used, including lockout and inactivity rules.",
+      "related_technique_ids": [
+        "T1110",
+        "T1078",
+        "T1133",
+        "T1136"
+      ],
+      "actionable_controls": "Configure account lockout controls; restrict interactive service account logins; enforce access windows."
+    },
+    {
+      "mitigation_id": "M1037",
+      "mitigation_name": "Filter Network Traffic",
+      "description": "Filter ingress, egress, and lateral traffic with firewall and network controls.",
+      "related_technique_ids": [
+        "T1071",
+        "T1090",
+        "T1041",
+        "T1048",
+        "T1021",
+        "T1190",
+        "T1105",
+        "T1567",
+        "T1530",
+        "T1047",
+        "T1686"
+      ],
+      "actionable_controls": "Apply default-deny rules; restrict outbound egress; inspect DNS and web traffic; log rule changes."
+    },
+    {
+      "mitigation_id": "M1038",
+      "mitigation_name": "Execution Prevention",
+      "description": "Prevent execution of unauthorized or untrusted software using allowlisting and application controls.",
+      "related_technique_ids": [
+        "T1059",
+        "T1204",
+        "T1218",
+        "T1105",
+        "T1505",
+        "T1053",
+        "T1574",
+        "T1610"
+      ],
+      "actionable_controls": "Enforce application allowlisting; block execution from temporary paths; restrict script interpreters."
+    },
+    {
+      "mitigation_id": "M1039",
+      "mitigation_name": "Environment Variable Permissions",
+      "description": "Prevent unauthorized modification of system and user environment variables.",
+      "related_technique_ids": [
+        "T1574",
+        "T1547"
+      ],
+      "actionable_controls": "Restrict write permissions on system search path and loader environment variables."
+    },
+    {
+      "mitigation_id": "M1040",
+      "mitigation_name": "Behavior Prevention on Endpoint",
+      "description": "Use endpoint behavior controls to block suspicious execution and exploitation patterns.",
+      "related_technique_ids": [
+        "T1055",
+        "T1059",
+        "T1486",
+        "T1562",
+        "T1003",
+        "T1685"
+      ],
+      "actionable_controls": "Enable behavioral endpoint protection; monitor process ancestry; block credential access patterns."
+    },
+    {
+      "mitigation_id": "M1041",
+      "mitigation_name": "Encrypt Sensitive Information",
+      "description": "Encrypt sensitive data at rest and in transit to protect confidentiality.",
+      "related_technique_ids": [
+        "T1041",
+        "T1048",
+        "T1567",
+        "T1530"
+      ],
+      "actionable_controls": "Enforce modern TLS; encrypt backups and storage objects; monitor unusual bulk data transfers."
+    },
+    {
+      "mitigation_id": "M1042",
+      "mitigation_name": "Disable or Remove Feature or Program",
+      "description": "Remove or disable unnecessary features, services, legacy protocols, and interpreters.",
+      "related_technique_ids": [
+        "T1218",
+        "T1133",
+        "T1059",
+        "T1190"
+      ],
+      "actionable_controls": "Disable unused remote services, legacy scripting engines, and unnecessary web modules."
+    },
+    {
+      "mitigation_id": "M1043",
+      "mitigation_name": "Credential Access Protection",
+      "description": "Enforce hardware and OS protections to isolate credential material from memory dumping.",
+      "related_technique_ids": [
+        "T1003",
+        "T1558"
+      ],
+      "actionable_controls": "Enable Credential Guard and LSA process protection on supported endpoints."
+    },
+    {
+      "mitigation_id": "M1044",
+      "mitigation_name": "Restrict Library Loading",
+      "description": "Ensure processes load signed, trusted libraries and prevent loading from writable paths.",
+      "related_technique_ids": [
+        "T1574"
+      ],
+      "actionable_controls": "Enforce safe library search order; protect library folders; monitor unsigned library loads."
+    },
+    {
+      "mitigation_id": "M1045",
+      "mitigation_name": "Code Signing",
+      "description": "Require cryptographic signatures from trusted publishers before executing scripts or binaries.",
+      "related_technique_ids": [
+        "T1059",
+        "T1218",
+        "T1574"
+      ],
+      "actionable_controls": "Enforce signed script execution policies and block unsigned binaries and drivers."
+    },
+    {
+      "mitigation_id": "M1046",
+      "mitigation_name": "Boot Integrity",
+      "description": "Verify firmware, bootloader, and OS integrity during startup using Secure Boot and TPM.",
+      "related_technique_ids": [
+        "T1542",
+        "T1562"
+      ],
+      "actionable_controls": "Enable UEFI Secure Boot and measured boot attestation across enterprise endpoints."
+    },
+    {
+      "mitigation_id": "M1047",
+      "mitigation_name": "Audit",
+      "description": "Collect and review security-relevant events to support detection and investigation.",
+      "related_technique_ids": [
+        "T1070",
+        "T1562",
+        "T1685",
+        "T1686",
+        "T1053",
+        "T1543",
+        "T1505",
+        "T1047",
+        "T1552",
+        "T1574",
+        "T1610"
+      ],
+      "actionable_controls": "Centralize logs; restrict audit-policy changes; alert on log clearing and disabled sensors."
+    },
+    {
+      "mitigation_id": "M1048",
+      "mitigation_name": "Application Isolation and Sandboxing",
+      "description": "Run high-risk applications and untrusted files in isolated sandboxes to contain exploitation.",
+      "related_technique_ids": [
+        "T1204",
+        "T1190",
+        "T1059"
+      ],
+      "actionable_controls": "Isolate internet-facing services in containers or VMs and enable document sandbox protections."
+    },
+    {
+      "mitigation_id": "M1049",
+      "mitigation_name": "Antivirus/Antimalware",
+      "description": "Use endpoint protection to detect and block malicious code and suspicious behavior.",
+      "related_technique_ids": [
+        "T1059",
+        "T1055",
+        "T1204",
+        "T1486",
+        "T1003",
+        "T1562"
+      ],
+      "actionable_controls": "Enable tamper protection; investigate exclusions; monitor endpoint agent health."
+    },
+    {
+      "mitigation_id": "M1050",
+      "mitigation_name": "Exploit Protection",
+      "description": "Deploy controls that detect, block, or mitigate software exploitation.",
+      "related_technique_ids": [
+        "T1055",
+        "T1190",
+        "T1203",
+        "T1218"
+      ],
+      "actionable_controls": "Enable memory and exploit mitigations; monitor unexpected child processes."
+    },
+    {
+      "mitigation_id": "M1051",
+      "mitigation_name": "Update Software",
+      "description": "Apply software, firmware, and security updates to reduce known exploitable weaknesses.",
+      "related_technique_ids": [
+        "T1190",
+        "T1210",
+        "T1203"
+      ],
+      "actionable_controls": "Maintain asset inventory; prioritize internet-facing systems; validate update integrity."
+    },
+    {
+      "mitigation_id": "M1052",
+      "mitigation_name": "User Training",
+      "description": "Train users to recognize and report phishing and social engineering.",
+      "related_technique_ids": [
+        "T1566",
+        "T1204"
+      ],
+      "actionable_controls": "Run role-based awareness exercises; reinforce attachment and link verification."
+    },
+    {
+      "mitigation_id": "M1053",
+      "mitigation_name": "Data Backup",
+      "description": "Maintain offline, immutable, and recoverable backups to support restoration after destructive events.",
+      "related_technique_ids": [
+        "T1485",
+        "T1486",
+        "T1490"
+      ],
+      "actionable_controls": "Keep offline or immutable backups; isolate backup administration; test restores regularly."
+    },
+    {
+      "mitigation_id": "M1054",
+      "mitigation_name": "Software Configuration",
+      "description": "Harden application, middleware, database, and service configuration.",
+      "related_technique_ids": [
+        "T1190",
+        "T1059",
+        "T1218",
+        "T1505",
+        "T1562"
+      ],
+      "actionable_controls": "Disable unused features; secure web roots; baseline configuration and alert on drift."
+    },
+    {
+      "mitigation_id": "M1055",
+      "mitigation_name": "Do Not Mitigate",
+      "description": "Acknowledge techniques without direct preventive controls and prioritize visibility and detection.",
+      "related_technique_ids": [
+        "T1087",
+        "T1046"
+      ],
+      "actionable_controls": "Focus on behavioral monitoring and downstream containment where prevention is not feasible."
+    },
+    {
+      "mitigation_id": "M1056",
+      "mitigation_name": "Pre-compromise",
+      "description": "Proactively reduce external attack surface, exposed credentials, and reconnaissance exposure.",
+      "related_technique_ids": [
+        "T1583",
+        "T1595",
+        "T1590"
+      ],
+      "actionable_controls": "Monitor internet-facing assets, exposed storage buckets, and leaked credentials."
+    },
+    {
+      "mitigation_id": "M1057",
+      "mitigation_name": "Data Loss Prevention",
+      "description": "Monitor and control movement of sensitive data to unauthorized destinations.",
+      "related_technique_ids": [
+        "T1041",
+        "T1048",
+        "T1052",
+        "T1567",
+        "T1530",
+        "T1071",
+        "T1552"
+      ],
+      "actionable_controls": "Classify sensitive data; inspect outbound uploads; alert on bulk exports and public sharing."
+    },
+    {
+      "mitigation_id": "M1058",
+      "mitigation_name": "Security Engineering Methodology",
+      "description": "Integrate threat modeling and least-privilege design across system architecture lifecycles.",
+      "related_technique_ids": [
+        "T1190",
+        "T1078",
+        "T1530"
+      ],
+      "actionable_controls": "Conduct architectural threat modeling and enforce secure-by-default baselines."
+    }
+  ],
+  "techniques": [
+    {
+      "technique_id": "T1110",
+      "technique_name": "Brute Force",
+      "tactic": "Credential Access",
+      "description": "Adversaries attempt to gain access by systematically guessing or spraying credentials.",
+      "related_mitigation_ids": [
+        "M1027",
+        "M1032",
+        "M1036"
+      ]
+    },
+    {
+      "technique_id": "T1078",
+      "technique_name": "Valid Accounts",
+      "tactic": "Initial Access; Persistence",
+      "description": "Adversaries abuse legitimate credentials to access systems and blend into normal operations.",
+      "related_mitigation_ids": [
+        "M1018",
+        "M1026",
+        "M1032",
+        "M1036"
+      ]
+    },
+    {
+      "technique_id": "T1021",
+      "technique_name": "Remote Services",
+      "tactic": "Lateral Movement",
+      "description": "Adversaries use remote administration protocols to move laterally across systems.",
+      "related_mitigation_ids": [
+        "M1035",
+        "M1037",
+        "M1030",
+        "M1026"
+      ]
+    },
+    {
+      "technique_id": "T1548",
+      "technique_name": "Abuse Elevation Control Mechanism",
+      "tactic": "Privilege Escalation",
+      "description": "Adversaries abuse elevation controls to execute commands with elevated privileges.",
+      "related_mitigation_ids": [
+        "M1026",
+        "M1018",
+        "M1028"
+      ]
+    },
+    {
+      "technique_id": "T1136",
+      "technique_name": "Create Account",
+      "tactic": "Persistence",
+      "description": "Adversaries create unauthorized accounts to maintain persistent access.",
+      "related_mitigation_ids": [
+        "M1018",
+        "M1036",
+        "M1026"
+      ]
+    },
+    {
+      "technique_id": "T1098",
+      "technique_name": "Account Manipulation",
+      "tactic": "Persistence; Privilege Escalation",
+      "description": "Adversaries modify accounts, keys, or cloud credentials to maintain access.",
+      "related_mitigation_ids": [
+        "M1018",
+        "M1026",
+        "M1022",
+        "M1032"
+      ]
+    },
+    {
+      "technique_id": "T1053",
+      "technique_name": "Scheduled Task/Job",
+      "tactic": "Execution; Persistence",
+      "description": "Adversaries abuse scheduled execution mechanisms for recurring execution.",
+      "related_mitigation_ids": [
+        "M1026",
+        "M1038",
+        "M1047"
+      ]
+    },
+    {
+      "technique_id": "T1543",
+      "technique_name": "Create or Modify System Process",
+      "tactic": "Persistence; Privilege Escalation",
+      "description": "Adversaries create or modify system services to execute payloads persistently.",
+      "related_mitigation_ids": [
+        "M1026",
+        "M1028",
+        "M1047"
+      ]
+    },
+    {
+      "technique_id": "T1685",
+      "technique_name": "Disable or Modify Tools",
+      "tactic": "Defense Impairment",
+      "description": "Adversaries impair logging daemons or security monitoring controls.",
+      "related_mitigation_ids": [
+        "M1047",
+        "M1029",
+        "M1028",
+        "M1040"
+      ]
+    },
+    {
+      "technique_id": "T1059",
+      "technique_name": "Command and Scripting Interpreter",
+      "tactic": "Execution",
+      "description": "Adversaries abuse command shells and script interpreters to execute commands.",
+      "related_mitigation_ids": [
+        "M1038",
+        "M1040",
+        "M1049",
+        "M1028",
+        "M1045"
+      ]
+    },
+    {
+      "technique_id": "T1105",
+      "technique_name": "Ingress Tool Transfer",
+      "tactic": "Command and Control",
+      "description": "Adversaries transfer external tools or scripts into a compromised environment.",
+      "related_mitigation_ids": [
+        "M1037",
+        "M1038",
+        "M1021",
+        "M1020"
+      ]
+    },
+    {
+      "technique_id": "T1003",
+      "technique_name": "OS Credential Dumping",
+      "tactic": "Credential Access",
+      "description": "Adversaries extract credential material from OS memory or stores.",
+      "related_mitigation_ids": [
+        "M1025",
+        "M1040",
+        "M1049",
+        "M1043",
+        "M1022"
+      ]
+    },
+    {
+      "technique_id": "T1070",
+      "technique_name": "Indicator Removal",
+      "tactic": "Defense Evasion",
+      "description": "Adversaries clear or alter audit logs to remove evidence.",
+      "related_mitigation_ids": [
+        "M1047",
+        "M1029"
+      ]
+    },
+    {
+      "technique_id": "T1047",
+      "technique_name": "Windows Management Instrumentation",
+      "tactic": "Execution",
+      "description": "Adversaries abuse WMI to execute commands locally or remotely.",
+      "related_mitigation_ids": [
+        "M1026",
+        "M1035",
+        "M1037",
+        "M1047"
+      ]
+    },
+    {
+      "technique_id": "T1204",
+      "technique_name": "User Execution",
+      "tactic": "Execution",
+      "description": "Adversaries rely on user interaction with malicious files to execute code.",
+      "related_mitigation_ids": [
+        "M1052",
+        "M1017",
+        "M1038",
+        "M1049",
+        "M1048"
+      ]
+    },
+    {
+      "technique_id": "T1505",
+      "technique_name": "Server Software Component",
+      "tactic": "Persistence",
+      "description": "Adversaries install web shells or malicious modules on internet-facing servers.",
+      "related_mitigation_ids": [
+        "M1054",
+        "M1022",
+        "M1038",
+        "M1047"
+      ]
+    },
+    {
+      "technique_id": "T1190",
+      "technique_name": "Exploit Public-Facing Application",
+      "tactic": "Initial Access",
+      "description": "Adversaries exploit vulnerabilities in public-facing web applications.",
+      "related_mitigation_ids": [
+        "M1051",
+        "M1016",
+        "M1050",
+        "M1054",
+        "M1013",
+        "M1031"
+      ]
+    },
+    {
+      "technique_id": "T1071",
+      "technique_name": "Application Layer Protocol",
+      "tactic": "Command and Control",
+      "description": "Adversaries communicate over standard web or DNS protocols for command-and-control.",
+      "related_mitigation_ids": [
+        "M1037",
+        "M1021",
+        "M1057",
+        "M1020",
+        "M1031"
+      ]
+    },
+    {
+      "technique_id": "T1530",
+      "technique_name": "Data from Cloud Storage Object",
+      "tactic": "Collection",
+      "description": "Adversaries access or expose data stored in cloud storage objects.",
+      "related_mitigation_ids": [
+        "M1018",
+        "M1037",
+        "M1057",
+        "M1041",
+        "M1056"
+      ]
+    },
+    {
+      "technique_id": "T1552",
+      "technique_name": "Unsecured Credentials",
+      "tactic": "Credential Access",
+      "description": "Adversaries access unsecured credentials stored in configuration or environment files.",
+      "related_mitigation_ids": [
+        "M1022",
+        "M1057",
+        "M1047"
+      ]
+    },
+    {
+      "technique_id": "T1562",
+      "technique_name": "Impair Defenses",
+      "tactic": "Defense Impairment",
+      "description": "Adversaries disable or tamper with endpoint security controls.",
+      "related_mitigation_ids": [
+        "M1049",
+        "M1040",
+        "M1047",
+        "M1028"
+      ]
+    },
+    {
+      "technique_id": "T1486",
+      "technique_name": "Data Encrypted for Impact",
+      "tactic": "Impact",
+      "description": "Adversaries encrypt files to disrupt availability and business operations.",
+      "related_mitigation_ids": [
+        "M1053",
+        "M1049",
+        "M1040",
+        "M1029"
+      ]
+    },
+    {
+      "technique_id": "T1046",
+      "technique_name": "Network Service Discovery",
+      "tactic": "Discovery",
+      "description": "Adversaries scan networks to enumerate open ports and services.",
+      "related_mitigation_ids": [
+        "M1030",
+        "M1037",
+        "M1035",
+        "M1031"
+      ]
+    },
+    {
+      "technique_id": "T1219",
+      "technique_name": "Remote Access Software",
+      "tactic": "Command and Control",
+      "description": "Adversaries use unapproved remote access tools to control systems.",
+      "related_mitigation_ids": [
+        "M1033",
+        "M1035",
+        "M1047"
+      ]
+    },
+    {
+      "technique_id": "T1686",
+      "technique_name": "Disable or Modify System Firewall",
+      "tactic": "Defense Impairment",
+      "description": "Adversaries disable host firewalls or flush rules to permit unauthorized traffic.",
+      "related_mitigation_ids": [
+        "M1037",
+        "M1047",
+        "M1028"
+      ]
+    }
+  ]
+}
